@@ -17,7 +17,7 @@
 # The web address of the site. Today it is the GitHub Pages address. When the
 # company has its own domain (for example https://www.your-domain.af/), put it
 # here, with the slash at the end.
-baseURL = "https://zahidullah200.github.io/yotl-website-hugo/"
+baseURL = "https://yotl.tech/"
 locale = "en"
 title = "YOTL"
 disableKinds = ["taxonomy", "term", "RSS"]
