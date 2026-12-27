@@ -47,8 +47,8 @@ disableHugoGeneratorInject = true
 # file name here. Keep width and height in the same proportion as the image.
 [params.logo]
   file = "/assets/img/yotl-logo.png"
-  width = 150
-  height = 75
+  width = 193
+  height = 108
 
 # Floating "Send an inquiry" button (bottom right, after scrolling down).
 # It opens the "Send an inquiry" box on the Contact page.

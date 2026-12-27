@@ -6,6 +6,7 @@
   <meta name="description" content="{{ $p.Description | default site.Params.short_description }}">
   {{ if not $prod }}<meta name="robots" content="noindex, nofollow">{{ end }}
   {{ if $prod }}<link rel="canonical" href="{{ $page.Permalink }}">{{ end }}
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
   <link rel="icon" href="{{ "assets/img/favicon.svg" | relURL }}" type="image/svg+xml">
   {{ with resources.Get "css/main.css" }}{{ if $prod }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ else }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}{{ end }}
   {{- /* The 3D scenes (three.js) are not loaded here: main.js loads them after the page has

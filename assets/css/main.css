@@ -68,7 +68,7 @@ h3, .h3 { font-size: 1.15rem; }
 p { margin: 0 0 1em; }
 .container { width: min(100% - 2.5rem, var(--container)); margin-inline: auto; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip-link { position: absolute; left: 1rem; top: -100px; background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 6px; z-index: 100; }
+.skip-link { position: absolute; left: 1rem; top: -100px; background: var(--navy); color: #fff; padding: .6rem 1rem; border-radius: 6px; z-index: 200; }
 .skip-link:focus { top: 1rem; color: #fff; }
 .muted { color: var(--muted); }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .78rem; font-weight: 700; color: var(--orange-dark); margin-bottom: .6rem; }
@@ -79,9 +79,10 @@ p { margin: 0 0 1em; }
 .env-banner { background: #fff6d1; border-bottom: 1px solid #e8c74d; font-size: .9rem; padding: .5rem 1.25rem; text-align: center; color: #4a3800; }
 
 /* Header and navigation */
-.site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+.site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100; isolation: isolate; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
-.brand img { display: block; height: 58px; width: auto; }
+.brand img { display: block; height: 56px; width: auto; }
+@media (max-width: 600px) { .brand img { height: 46px; } }
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: .15rem; }
 .nav-list a, .sub-toggle { display: inline-flex; align-items: center; gap: .3rem; padding: .55rem .7rem; border-radius: 6px; color: var(--ink); text-decoration: none; font: 600 .92rem/1.2 var(--font); background: none; border: 0; cursor: pointer; }
 .nav-list a:hover, .sub-toggle:hover { background: var(--blue-50); color: var(--navy); }
@@ -719,9 +720,9 @@ a.social-btn:hover { background: var(--blue); color: #fff; }
 h1, h2, h3, .h3 { text-wrap: balance; }
 .section-lead, .lead { text-wrap: pretty; }
 
-/* Header: frosted glass with a soft shadow once the page scrolls */
-.site-header { transition: box-shadow .25s ease, background-color .25s ease; }
-.site-header.is-scrolled { background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(160%) blur(10px); backdrop-filter: saturate(160%) blur(10px); box-shadow: 0 6px 24px rgba(15,47,107,.10); border-bottom-color: transparent; }
+/* Header: always solid white (nothing shows through), soft shadow once the page scrolls */
+.site-header { transition: box-shadow .25s ease; }
+.site-header.is-scrolled { background: #fff; box-shadow: 0 6px 24px rgba(15,47,107,.10); border-bottom-color: var(--line); }
 
 /* Buttons: gentle lift */
 .btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease; }
