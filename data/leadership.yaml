@@ -1,8 +1,11 @@
 # LEADERSHIP (organization chart, December 2026).
 # Used on: the Leadership page (About > Leadership).
-# Each person is one item under "members". "initials" are shown in the round
-# badge (no photos are used). To add a person, copy one whole item (from
-# "- name:" down to "text:") and paste it at the end of the list.
+# Each person is one item under "members". To add a person, copy one whole
+# item (from "- name:" down to "text:") and paste it at the end of the list.
+# "photo" is the round portrait. Put a square picture (at least 320 x 320
+# pixels, .webp or .jpg) in static/assets/img/leadership/ and write its path
+# here, starting with /assets/img/leadership/. "initials" show only if the
+# photo is missing or cannot load.
 # Do not add contact details or qualifications that are not approved.
 #
 # HOW TO EDIT (read this first)
@@ -19,9 +22,11 @@
 members:
   - name: Mohammad Asif Arifzai
     initials: MA
+    photo: /assets/img/leadership/mohammad-asif-arifzai.webp
     role: Director / President
     text: "Previously held leadership positions in Afghanistan's TTSP sector. Leads strategy, operator and regulator relations, delegated approvals, investment priorities and company-wide performance oversight."
   - name: Mohammad Zarif Arifzai
     initials: MZ
+    photo: /assets/img/leadership/mohammad-zarif-arifzai.webp
     role: Deputy Director / Vice President
     text: "Previously held leadership positions in Afghanistan's TTSP sector. Coordinates the six departments, site rollout, field mobilization, client requirements and operational risk escalation."

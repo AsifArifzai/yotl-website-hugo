@@ -8,7 +8,8 @@
     <ul class="exec-grid">
       {{ range hugo.Data.leadership.members }}
       <li class="exec-card">
-        <span class="monogram" aria-hidden="true">{{ .initials }}</span>
+        {{- $m := . }}
+        <span class="monogram{{ with .photo }} has-photo{{ end }}"><span aria-hidden="true">{{ .initials }}</span>{{ with .photo }}<img src="{{ partial "link.html" . }}" alt="{{ $m.name }}, {{ $m.role }}" width="160" height="160" decoding="async" onerror="this.parentNode.classList.remove('has-photo');this.remove()">{{ end }}</span>
         <div>
           <p class="team-role">{{ .role }}</p>
           <h3 class="team-name">{{ .name }}</h3>
@@ -31,10 +32,10 @@
       {{- /* The chart is nested lists, so screen readers hear who reports to whom. */}}
       <ul class="oc-list">
         <li>
-          {{ with index $execs 0 }}<div class="oc-node oc-exec"><span class="oc-role">{{ .role }}</span><span class="oc-name">{{ .name }}</span></div>{{ end }}
+          {{ with index $execs 0 }}<div class="oc-node oc-exec">{{ with .photo }}<img class="oc-avatar" src="{{ partial "link.html" . }}" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()">{{ end }}<span class="oc-text"><span class="oc-role">{{ .role }}</span><span class="oc-name">{{ .name }}</span></span></div>{{ end }}
           <ul class="oc-list">
             <li>
-              {{ with index $execs 1 }}<div class="oc-node oc-exec oc-exec-2"><span class="oc-role">{{ .role }}</span><span class="oc-name">{{ .name }}</span></div>{{ end }}
+              {{ with index $execs 1 }}<div class="oc-node oc-exec oc-exec-2">{{ with .photo }}<img class="oc-avatar" src="{{ partial "link.html" . }}" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.remove()">{{ end }}<span class="oc-text"><span class="oc-role">{{ .role }}</span><span class="oc-name">{{ .name }}</span></span></div>{{ end }}
               <ul class="oc-list oc-depts" aria-label="{{ $o.reporting_line }}">
                 {{ range $o.departments }}
                 <li class="oc-dept" style="--acc: {{ .color | default "#1b56b5" | safeCSS }}">

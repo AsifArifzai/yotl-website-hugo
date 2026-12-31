@@ -147,14 +147,24 @@ under `members:`:
 ```yaml
   - name: Mohammad Asif Arifzai
     initials: MA
+    photo: /assets/img/leadership/mohammad-asif-arifzai.webp
     role: Director / President
     text: "Previously held leadership positions in ..."
 ```
 
-- `initials` are the letters in the round badge. No photos are used.
-- **Add a person:** copy the four lines of one item, paste them at the end of
+- `photo` is the round portrait, shown on the profile card and as a small
+  picture in the organizational chart.
+- **Change a photo:** use a square picture of the face and shoulders, at least
+  320 x 320 pixels (.webp is smallest, .jpg also works). Copy it into
+  `static/assets/img/leadership/`, then put its name in the `photo:` line, for
+  example `photo: /assets/img/leadership/new-photo.webp`. The easiest way is
+  to give the new picture the same file name as the old one; then nothing else
+  changes. Press Ctrl+F5 in the browser to see it.
+- `initials` are the letters shown in the circle only if the photo is missing
+  or cannot load.
+- **Add a person:** copy all the lines of one item, paste them at the end of
   the list, and change the text. Keep the same spaces at the start of lines.
-- **Remove a person:** delete all four lines of that item.
+- **Remove a person:** delete all the lines of that item.
 
 **The organizational chart** is built from `data/organization.yaml`.
 The two boxes at the top (Director, then Deputy Director) use the names and
