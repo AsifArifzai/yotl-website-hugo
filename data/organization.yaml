@@ -1,7 +1,14 @@
-# ORGANIZATION STRUCTURE (organization chart, December 2026).
-# Used on: the Leadership page (department cards) and the About page (short list).
+# ORGANIZATIONAL CHART (December 2026).
+# Used on: the Leadership page (the chart) and the About page (short list).
 # These are departments and lead roles, not a list of current staff.
-# "icon" is the small drawing on each department card.
+# The two boxes at the top of the chart (Director and Deputy Director) come
+# from data/leadership.yaml, in the same order.
+# "icon" is the small drawing on each department box. Icon names you can use:
+#   tower, pin, civil, power, bolt, share, antenna, wrench, check, shield,
+#   ladder, hook, clipboard, lock, leaf, land, calendar, generator, key, box,
+#   logistics, gauge
+# "color" is the department's accent colour (top line, icon and lead role).
+#   Use a darker colour so the lead role text stays easy to read on white.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.
@@ -14,14 +21,18 @@
 #   - Lines starting with # are notes for you. The website ignores them.
 #   - Save the file. The page reloads by itself while "hugo server" is running.
 
-heading: Organization structure
+heading: Organizational chart
+intro: Scalable organization for vendor qualification, first-tower delivery, regional expansion and long-term operations.
 reporting_line: All six department leads report to the Deputy Director / Vice President.
-control_note: The Director and Deputy Director approve within assigned limits. Finance, HSE, quality and legal may escalate directly to either executive. Purchasing, verification and payment are kept separate.
+control_label: "Control and accountability:"
+control_note: The Director and Deputy Director exercise approval authority within their assigned limits; finance, HSE, quality and legal may escalate directly to either. Purchasing, verification and payment are kept separate. When appointed, independent audit reports directly to the Director and Deputy Director.
+glossary: NOC = network operations center; SLA = service-level agreement.
 structure_note: This is the company's functional structure; it is not a list of current staff.
 lead_label: "Lead:"
 
 departments:
   - name: Commercial and Site Development
+    color: "#1b56b5"
     icon: pin
     lead: Commercial Lead
     tasks:
@@ -31,15 +42,17 @@ departments:
       - Land rights, leases and permits
       - Business development and co-location
   - name: Engineering and Project Delivery
+    color: "#b9530a"
     icon: civil
     lead: Technical Lead
     tasks:
       - Technical design, BOQ and engineering review
       - PMO, rollout and project controls
       - Civil and tower engineering
-      - Electrical, mechanical, power and earthing
+      - Electrical, mechanical and power / earthing
       - Construction, testing and handover
   - name: Asset Operations and Maintenance
+    color: "#0b6f75"
     icon: wrench
     lead: O&M Coordinator / Manager
     tasks:
@@ -49,15 +62,17 @@ departments:
       - Power, fuel and site availability
       - Asset records, uptime and SLA performance
   - name: Procurement and Supply Chain
+    color: "#12306e"
     icon: logistics
     lead: Supply Officer
     tasks:
       - Sourcing, quotations and procurement plan
-      - Vendor and contractor qualification
+      - Vendor / contractor qualification
       - Purchasing and supplier contracts
       - Warehouse, spares and inventory
       - Fleet, transport and site mobilization
   - name: Finance and Corporate Services
+    color: "#2b6e2e"
     icon: clipboard
     lead: Finance Lead
     tasks:
@@ -67,8 +82,9 @@ departments:
       - HR, payroll and administration
       - IT, records and document control
   - name: Assurance and Regulatory Affairs
+    color: "#b42318"
     icon: shield
-    lead: HSE / QA Lead
+    lead: HSE / QA Lead or Manager
     tasks:
       - Health, safety, security and environment
       - QA/QC inspections and technical assurance

@@ -36,7 +36,7 @@ questions:
   - question: Do you offer maintenance after handover?
     answer: Yes. Our post-handover model is to prevent (scheduled inspections and maintenance), respond (ticketing, dispatch and restoration under the agreed SLA) and improve (root-cause analysis and performance reporting). SLA targets are set by contract.
   - question: How do I contact YOTL?
-    answer: Use the email address or one of the phone numbers on the Contact page. It also has a ready-made email template for inquiries.
+    answer: Email info@yotl.tech for general inquiries, or use the department addresses and phone numbers on the Contact page. It also has a ready-made email template for inquiries.
 closing:
   text: Have another question?
   button:

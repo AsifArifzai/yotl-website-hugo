@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- /* Contact. Text: content/contact/_index.md; email, phones, location: data/contact.yaml. */ -}}
+{{- /* Contact. Text: content/contact/_index.md; emails, phones, location: data/contact.yaml. */ -}}
 {{ partial "page-hero.html" (dict "page" . "art" "contact") }}
 {{- $p := .Params -}}
 {{- $c := hugo.Data.contact -}}
@@ -45,7 +45,25 @@
   </div>
 </section>
 
-<section class="section section-alt">
+{{ with $c.emails }}
+<section class="section section-alt" aria-labelledby="emails-h">
+  <div class="container">
+    <h2 id="emails-h">{{ $c.emails_heading }}</h2>
+    {{ with $c.emails_intro }}<p class="section-lead">{{ . }}</p>{{ end }}
+    <ul class="email-grid">
+      {{ range . }}
+      <li class="email-card">
+        <span class="email-icon" aria-hidden="true"><svg><use href="#i-{{ .icon | default "mail" }}"/></svg></span>
+        <span class="email-label">{{ .label }}</span>
+        <a class="email-link" href="mailto:{{ .address }}">{{ .address }}</a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}
+
+<section class="section">
   <div class="container prose">
     <h2>{{ $p.send_heading }}</h2>
     <ul>

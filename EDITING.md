@@ -52,7 +52,7 @@ If an item is ever marked as a placeholder, it shows a yellow
 | Values (About page and Home) | `data/values.yaml` |
 | Leadership page text | `content/about/leadership.md` |
 | Leadership: the two executives | `data/leadership.yaml` |
-| Leadership: the six department cards, and the short list on the About page | `data/organization.yaml` |
+| Leadership: the organizational chart (departments, colours, notes), and the short list on the About page | `data/organization.yaml` |
 | Services page text | `content/services/_index.md` |
 | The services themselves (Services page and Home) | `data/services.yaml` |
 | How we work page text | `content/how-we-work/_index.md` |
@@ -64,7 +64,7 @@ If an item is ever marked as a placeholder, it shows a yellow
 | Coverage page text (caption, help, list view) | `content/coverage/_index.md` |
 | Map legend, Kabul lines and any future project dots | `data/map.yaml` |
 | Contact page text, the "Send an inquiry" box and its email template, "What happens next" | `content/contact/_index.md` |
-| Email address, phone numbers and location (Contact page, Careers page and footer) | `data/contact.yaml` |
+| Email addresses (info, technical, finance, HR), phone numbers and location (Contact page, Careers page and footer) | `data/contact.yaml` |
 | FAQ page (questions and answers) | `content/faq/_index.md` |
 | Careers page (how to apply, teams) | `content/careers/_index.md` |
 | Licences and registration, qualification documents, six-month plan (About page) | `content/about/_index.md` |
@@ -156,10 +156,17 @@ under `members:`:
   the list, and change the text. Keep the same spaces at the start of lines.
 - **Remove a person:** delete all four lines of that item.
 
-**The departments** are in `data/organization.yaml`. Each department has a
-`name`, a `lead` (the lead role) and five `tasks`. The same file holds the
-reporting line and the two notes under the cards. These are departments, not
-people: do not add staff names there.
+**The organizational chart** is built from `data/organization.yaml`.
+The two boxes at the top (Director, then Deputy Director) use the names and
+roles from `data/leadership.yaml`, in the same order. Each department has a
+`name`, a `color` (its accent colour, for example `"#1b56b5"`), an `icon`, a
+`lead` (the lead role) and five `tasks`. The same file holds the chart's
+heading and intro, the "Control and accountability" note, the glossary line
+and the staff note. These are departments, not people: do not add staff names
+there. The chart draws its own connecting lines and changes shape by itself:
+six columns on wide screens, three or two on tablets, one under the other on
+phones. It is designed for six departments; if you add or remove one, ask a
+developer to check the lines.
 
 Do not add contact details or qualifications that are not approved.
 
@@ -219,13 +226,19 @@ details). The phone numbers below it can be tapped to call on a phone.
 
 - To change the subject or the lines, open `content/contact/_index.md` and
   edit `subject:` and the `body_lines:` list under `inquiry:`.
-- To change the email address or the phone numbers, edit `data/contact.yaml`.
+- To change an email address or the phone numbers, edit `data/contact.yaml`.
   They change everywhere at once: Contact page, Careers page and footer.
+  - `email:` is the main address (info@yotl.tech): the **Write an email**
+    button and the contact box use it.
+  - `careers_email:` is where CVs go (hr@yotl.tech).
+  - `emails:` is the list of department boxes under **Email the right team**
+    on the Contact page (also listed in the footer). Each box has a `label`,
+    an `address` and an `icon`. To add one, copy a whole item (3 lines).
 
 ### 6c. Careers, FAQ and the menu
 
-- **Careers:** the page text is in `content/careers/_index.md`. CVs go to the
-  email address in `data/contact.yaml`.
+- **Careers:** the page text is in `content/careers/_index.md`. CVs go to
+  `careers_email:` in `data/contact.yaml`.
 - **Add a question:** in `content/faq/_index.md`, copy a `question` and its
   `answer` line, paste them below and edit.
 - **Menu:** About, Leadership, Careers and FAQ sit in the **Company**

@@ -885,3 +885,96 @@ h1, h2, h3, .h3 { text-wrap: balance; }
 @media (max-width: 980px) { .teams-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .teams-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .evidence-panel { padding: 1.1rem; } .evidence-part, .sla-callout { flex-direction: column; gap: .6rem; } }
+
+/* ===== Contact: "Email the right team" cards ===== */
+.email-grid { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+@media (max-width: 1000px) { .email-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .email-grid { grid-template-columns: 1fr; } }
+.email-card { position: relative; display: flex; flex-direction: column; gap: .35rem; min-width: 0; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--orange); border-radius: 14px; padding: 1.25rem 1.2rem 1.2rem; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+.email-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15,47,107,.13); }
+.email-icon { display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 12px; background: var(--blue-50); color: var(--blue); margin-bottom: .35rem; }
+.email-icon svg { width: 1.45rem; height: 1.45rem; }
+.email-label { font-weight: 700; color: var(--navy); }
+.email-link { font-weight: 600; overflow-wrap: anywhere; }
+.email-link::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.email-link:focus-visible { outline: none; }
+.email-card:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.footer-contact a { overflow-wrap: anywhere; }
+
+/* ===== Leadership: organizational chart =====
+   Wide screens: the two executives centred, then six department columns joined by lines.
+   Smaller screens: a line on the left joins every box, departments in 3, 2 or 1 columns.
+   The "last row" rules below assume six departments. */
+.oc { --rail: 1.75rem; --gap: 1rem; --v: 1.5rem; --line-c: #9fb0cc; position: relative; margin: 1.75rem 0 1.5rem; }
+.oc-list { list-style: none; margin: 0; padding: 0; }
+.oc-node { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: .9rem 1.2rem; }
+.oc-exec { background: linear-gradient(160deg, #0b2557 0%, var(--navy) 60%, #123f8a 100%); border-color: transparent; color: #fff; text-align: center; max-width: 22rem; }
+.oc-exec-2 { background: #fff; color: var(--ink); border: 2px solid var(--navy); }
+.oc-role { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #ffb37a; }
+.oc-exec-2 .oc-role { color: var(--orange-dark); }
+.oc-name { display: block; font-weight: 800; font-size: 1.08rem; margin-top: .15rem; }
+.oc-depts { display: grid; gap: var(--gap); }
+.oc-dept { position: relative; min-width: 0; display: flex; }
+.oc-card { position: relative; flex: 1; min-width: 0; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--acc); border-radius: 14px; box-shadow: var(--shadow); padding: 1rem 1rem 1.05rem; transition: transform .2s ease, box-shadow .2s ease; }
+.oc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(15,47,107,.13); }
+.oc-head { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .7rem; }
+.oc-icon { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 11px; color: var(--acc); background: color-mix(in srgb, var(--acc) 11%, #fff); }
+.oc-icon svg { width: 1.35rem; height: 1.35rem; }
+.oc-dname { font-size: 1rem; line-height: 1.3; margin: 0; }
+.oc-lead { margin: .2rem 0 0; font-size: .85rem; font-weight: 700; color: var(--acc); }
+.oc-tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.oc-tasks li { position: relative; padding: .45rem .6rem .45rem 1.45rem; font-size: .88rem; line-height: 1.35; color: var(--ink); background: var(--bg-alt); border-radius: 8px; }
+.oc-tasks li::before { content: ""; position: absolute; left: .6rem; top: .95em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--acc); }
+
+/* Wide screens: centred tree */
+@media (min-width: 1200px) {
+  .oc-exec { margin: 0 auto var(--v); }
+  .oc-exec::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: calc(var(--v) + 1px); background: var(--line-c); transform: translateX(-1px); }
+  .oc-depts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .oc-dept { padding-top: var(--v); }
+  .oc-dept::before { content: ""; position: absolute; top: 0; left: calc(var(--gap) / -2); right: calc(var(--gap) / -2); height: 2px; background: var(--line-c); }
+  .oc-dept:first-child::before { left: 50%; }
+  .oc-dept:last-child::before { right: 50%; }
+  .oc-card::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--v) - 4px); width: 2px; height: var(--v); background: var(--line-c); transform: translateX(-1px); }
+  .oc-head { flex-direction: column; gap: .55rem; min-height: 8.6rem; }
+  .oc-dname { font-size: .98rem; }
+}
+
+/* Smaller screens: line on the left */
+@media (max-width: 1199px) {
+  .oc::before { content: ""; position: absolute; left: .6rem; top: 1.6rem; bottom: 0; width: 2px; background: var(--line-c); }
+  .oc-exec { margin: 0 0 1.25rem var(--rail); text-align: left; }
+  .oc-exec::before { content: ""; position: absolute; left: calc(.6rem - var(--rail) - 1px); top: 1.6rem; width: calc(var(--rail) - .6rem + 1px); height: 2px; background: var(--line-c); }
+  .oc-depts { margin-left: var(--rail); }
+  .oc-dept { padding-top: var(--v); }
+  .oc-dept::before { content: ""; position: absolute; top: 0; left: calc(-1 * var(--gap)); right: 0; height: 2px; background: var(--line-c); }
+  .oc-card::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--v) - 4px); width: 2px; height: var(--v); background: var(--line-c); transform: translateX(-1px); }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .oc-depts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .oc-dept:nth-child(3n+1)::before { left: calc(.6rem - var(--rail) - 1px); }
+  .oc-dept:nth-child(3n)::before { right: 50%; }
+  .oc-dept:nth-child(4)::after { content: ""; position: absolute; left: calc(.6rem - var(--rail) - 2px); top: 2px; bottom: -2px; width: 6px; background: var(--bg-alt); }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .oc-depts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oc-dept:nth-child(2n+1)::before { left: calc(.6rem - var(--rail) - 1px); }
+  .oc-dept:nth-child(2n)::before { right: 50%; }
+  .oc-dept:nth-child(5)::after { content: ""; position: absolute; left: calc(.6rem - var(--rail) - 2px); top: 2px; bottom: -2px; width: 6px; background: var(--bg-alt); }
+}
+@media (max-width: 639px) {
+  .oc { --rail: 1.5rem; }
+  .oc-depts { grid-template-columns: 1fr; }
+  .oc-dept { padding-top: 0; }
+  .oc-dept::before { left: calc(.6rem - var(--rail) - 1px); right: auto; width: calc(var(--rail) - .6rem + 1px); top: 1.6rem; }
+  .oc-card::before { display: none; }
+  .oc-dept:last-child::after { content: ""; position: absolute; left: calc(.6rem - var(--rail) - 2px); top: calc(1.6rem + 2px); bottom: -2px; width: 6px; background: var(--bg-alt); }
+  .oc-exec { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .oc-card, .email-card { transition: none; } .oc-card:hover, .email-card:hover { transform: none; } }
+@media print {
+  .oc::before, .oc-exec::before, .oc-exec::after, .oc-dept::before, .oc-dept::after, .oc-card::before { display: none !important; }
+  .oc-depts { grid-template-columns: repeat(3, 1fr) !important; margin-left: 0 !important; }
+  .oc-exec { margin: 0 auto .75rem !important; text-align: center !important; }
+  .oc-card, .oc-node { box-shadow: none; break-inside: avoid; }
+}

@@ -18,7 +18,32 @@
 #   - Save the file. The page reloads by itself while "hugo server" is running.
 
 heading: Business inquiries
-email: asifarifzai.af@gmail.com
+
+# Main email address: the "Write an email" button on the Contact page,
+# the contact box and the footer use it.
+email: info@yotl.tech
+
+# Email address for job applications (Careers page).
+careers_email: hr@yotl.tech
+
+# "Email us" boxes on the Contact page (also listed in the footer).
+# To add a box, copy one "- label" item (all 3 lines) and paste it below.
+# icon: mail for all of them (or any icon name listed in data/organization.yaml).
+emails_heading: Email the right team
+emails_intro: Choose the department that fits your message.
+emails:
+  - label: General inquiries
+    address: info@yotl.tech
+    icon: mail
+  - label: Technical and projects
+    address: technical@yotl.tech
+    icon: tower
+  - label: Finance and invoices
+    address: finance@yotl.tech
+    icon: clipboard
+  - label: Careers and HR
+    address: hr@yotl.tech
+    icon: person-line
 phones:
   - "+93 784 524 903"
   - "+93 748 633 746"

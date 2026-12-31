@@ -26,7 +26,8 @@
     <div class="footer-contact">
       <h2 class="footer-heading">{{ $f.contact_heading }}</h2>
       <ul>
-        {{ with $c.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}
+        {{ with $c.emails }}{{ range . }}<li><a href="mailto:{{ .address }}">{{ .address }}</a></li>
+        {{ end }}{{ else }}{{ with $c.email }}<li><a href="mailto:{{ . }}">{{ . }}</a></li>{{ end }}{{ end }}
         {{ range $c.phones }}<li><a href="tel:{{ replace . " " "" }}">{{ . }}</a></li>
         {{ end }}
         {{ with $c.location }}<li>{{ . }}</li>{{ end }}

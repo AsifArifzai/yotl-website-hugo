@@ -1,7 +1,7 @@
 ---
 # LEADERSHIP page text (address: /about/leadership/).
 # The two executives are in data/leadership.yaml.
-# The department cards are in data/organization.yaml.
+# The organizational chart (departments, colours, notes) is in data/organization.yaml.
 #
 # HOW TO EDIT (read this first)
 #   - Only change the text AFTER the colon. Never change the word before it.

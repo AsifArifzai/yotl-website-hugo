@@ -1,8 +1,8 @@
 {{ define "main" }}
-{{- /* Careers page. Text: content/careers/_index.md; email: data/contact.yaml. */ -}}
+{{- /* Careers page. Text: content/careers/_index.md; email: careers_email in data/contact.yaml. */ -}}
 {{ partial "page-hero.html" (dict "page" . "art" "careers") }}
 {{- $p := .Params -}}
-{{- $email := hugo.Data.contact.email -}}
+{{- $email := hugo.Data.contact.careers_email | default hugo.Data.contact.email -}}
 <section class="section">
   <div class="container split">
     <div>
